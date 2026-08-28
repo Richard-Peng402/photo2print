@@ -111,8 +111,26 @@ def process_for_print(
     mesh = simplify(mesh, max_faces)
 
     # Hunyuan3D 输出为 Y-up（GLB 惯例），打印切片需要 Z-up
+    # 但有时模型的"竖直轴"不一定是 Y，需要智能检测
     if up_axis.upper() == "Y":
-        mesh.apply_transform(trimesh.transformations.rotation_matrix(-np.pi / 2, [1, 0, 0]))
+        extents = mesh.extents
+        # 找到最长的轴（通常是竖直方向）
+        max_axis = int(np.argmax(extents))
+
+        # 如果 Y 轴不是最长的，说明模型已经是横向的，不需要旋转
+        # 或者需要不同的旋转方式
+        if max_axis == 1:  # Y 轴最长，是竖直的，旋转到 Z
+            report("模型为 Y-up（Y 轴最长），旋转到 Z-up")
+            mesh.apply_transform(trimesh.transformations.rotation_matrix(-np.pi / 2, [1, 0, 0]))
+        elif max_axis == 0:  # X 轴最长
+            report("模型为 X-up（X 轴最长），旋转到 Z-up")
+            # 先绕 Y 轴旋转 90 度，再绕 X 轴旋转
+            mesh.apply_transform(trimesh.transformations.rotation_matrix(np.pi / 2, [0, 1, 0]))
+        elif max_axis == 2:  # Z 轴最长，已经是 Z-up
+            report("模型已是 Z-up（Z 轴最长），无需旋转")
+        else:
+            report("模型轴向无法识别，使用默认 Y-up 旋转")
+            mesh.apply_transform(trimesh.transformations.rotation_matrix(-np.pi / 2, [1, 0, 0]))
 
     report(f"缩放到最长边 {target_size_mm:.0f} mm…")
     scale = target_size_mm / float(mesh.extents.max())
