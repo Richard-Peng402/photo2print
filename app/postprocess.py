@@ -32,10 +32,12 @@ def _to_trimesh(obj) -> trimesh.Trimesh:
 
 
 def keep_largest_component(mesh: trimesh.Trimesh) -> trimesh.Trimesh:
+    """保留最大连通体。按面数排序而不是面积，避免保留平面片丢掉主体。"""
     parts = mesh.split(only_watertight=False)
     if len(parts) <= 1:
         return mesh
-    return max(parts, key=lambda p: p.area)
+    # 按面数排序（面数多的通常是主体）
+    return max(parts, key=lambda p: len(p.faces))
 
 
 def voxel_remesh(mesh: trimesh.Trimesh, divisions: int = 256) -> trimesh.Trimesh:
