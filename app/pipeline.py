@@ -36,7 +36,7 @@ class ShapeEngine:
         self.std_subfolder = os.environ.get("HY3D_STD_SUBFOLDER", "hunyuan3d-dit-v2-1")
         self.mv_repo = os.environ.get("HY3D_MV_REPO", "tencent/Hunyuan3D-2mv")
         self.mv_subfolder = os.environ.get("HY3D_MV_SUBFOLDER", "hunyuan3d-dit-v2-mv")
-        self.num_steps = int(os.environ.get("HY3D_STEPS", "30"))  # 回退到 30 步（50 步会生成平面）
+        self.num_steps = int(os.environ.get("HY3D_STEPS", "50"))  # 恢复 50 步（已修复坐标转换）
         self.octree_resolution = int(os.environ.get("HY3D_OCTREE", "384"))  # 保持 384
 
     def load(self):
