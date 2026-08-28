@@ -1,0 +1,44 @@
+# Photo2Print 依赖（Python 3.12）
+# 注意：torch/torchvision 必须单独安装 cu128 版本（RTX 50 系 Blackwell 必需）：
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
+# 安装其余依赖时加 --no-deps 风险太高，直接装但装完后务必复核 torch 版本未被降级。
+
+# Hunyuan3D 形状生成
+diffusers
+einops
+opencv-python
+transformers
+omegaconf
+tqdm
+accelerate
+safetensors
+huggingface_hub
+pygltflib
+xatlas
+pymeshlab
+scipy
+scikit-image
+scikit-learn
+timm
+
+# 抠图
+rembg
+onnxruntime
+
+# 网格后处理
+trimesh
+fast-simplification
+
+# Web 服务
+fastapi
+uvicorn
+python-multipart
+pillow
+
+# trimesh 可选依赖（3MF 导出、空间索引、切平封口）
+shapely
+mapbox-earcut
+manifold3d
+rtree
+networkx
+lxml

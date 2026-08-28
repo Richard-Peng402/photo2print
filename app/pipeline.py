@@ -36,8 +36,8 @@ class ShapeEngine:
         self.std_subfolder = os.environ.get("HY3D_STD_SUBFOLDER", "hunyuan3d-dit-v2-1")
         self.mv_repo = os.environ.get("HY3D_MV_REPO", "tencent/Hunyuan3D-2mv")
         self.mv_subfolder = os.environ.get("HY3D_MV_SUBFOLDER", "hunyuan3d-dit-v2-mv")
-        self.num_steps = int(os.environ.get("HY3D_STEPS", "50"))  # 提升细节：30→50 步
-        self.octree_resolution = int(os.environ.get("HY3D_OCTREE", "384"))  # 保持 384，避免 OOM
+        self.num_steps = int(os.environ.get("HY3D_STEPS", "30"))  # 回退到 30 步（50 步会生成平面）
+        self.octree_resolution = int(os.environ.get("HY3D_OCTREE", "384"))  # 保持 384
 
     def load(self):
         """加载单图管线 + rembg；多视图管线按需懒加载。
@@ -71,7 +71,7 @@ class ShapeEngine:
             repo,
             subfolder=subfolder,
             use_safetensors=False,
-            device="cpu",   # 先 CPU，避免全量上显卡 OOM
+            device="cpu",   # 先 CPU，mmgp 要求模型先在 CPU
         )
 
         # 官方 enable_model_cpu_offload 依赖 diffusers 的 self.components，
@@ -82,8 +82,47 @@ class ShapeEngine:
             "vae": pipe.vae,
         }
 
-        # 使用标准 CPU offload
-        pipe.enable_model_cpu_offload(device="cuda")
+        # 尝试使用 mmgp 优化
+        mmgp_success = False
+        try:
+            from mmgp import offload, profile_type
+
+            # 创建 mmgp 需要的字典映射
+            # 注意: mmgp 要求主模型命名为 "transformer"
+            mmgp_dict = {
+                "conditioner": pipe.conditioner,
+                "transformer": pipe.model,      # mmgp 要求命名为 transformer
+                "vae": pipe.vae
+            }
+
+            # Profile 2: HighRAM_LowVRAM - 8GB VRAM + 24GB+ RAM
+            print(f"[ShapeEngine] 正在应用 mmgp 优化 (Profile 2: HighRAM_LowVRAM)...")
+            offload.profile(mmgp_dict, profile_type.HighRAM_LowVRAM)
+
+            # 更新回 pipe
+            pipe.conditioner = mmgp_dict["conditioner"]
+            pipe.model = mmgp_dict["transformer"]
+            pipe.vae = mmgp_dict["vae"]
+
+            # 更新 components
+            pipe.components["conditioner"] = pipe.conditioner
+            pipe.components["model"] = pipe.model
+            pipe.components["vae"] = pipe.vae
+
+            mmgp_success = True
+            print(f"[ShapeEngine] ✓ mmgp 优化成功 (预计显存节省 ~20%)")
+
+        except ImportError:
+            print(f"[ShapeEngine] mmgp 未安装，使用标准 CPU offload")
+        except Exception as e:
+            print(f"[ShapeEngine] mmgp 初始化失败: {e}")
+            print(f"[ShapeEngine] 回退到标准 CPU offload")
+            import traceback
+            traceback.print_exc()
+
+        # 如果 mmgp 失败，回退到标准 offload
+        if not mmgp_success:
+            pipe.enable_model_cpu_offload(device="cuda")
 
         # 权重留在 CPU（逐模块按需上卡），但中间张量统一在 CUDA 上创建，
         # 否则 self.device='cpu' 会让 latents 在 CPU、scheduler.step 报设备不一致
