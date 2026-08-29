@@ -1,31 +1,105 @@
 # Python
-.venv/
 __pycache__/
 *.py[cod]
 *$py.class
 *.so
 .Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
 
-# 模型和数据
-models/
-outputs/
-uploads/
-*.glb
-*.stl
-*.ply
+# Virtual Environment
+.venv/
+venv/
+ENV/
+env/
 
 # IDE
 .vscode/
 .idea/
 *.swp
 *.swo
-
-# 系统文件
+*~
 .DS_Store
-Thumbs.db
 
-# 日志
+# Models and Data
+models/
+outputs/
+uploads/
+*.glb
+*.stl
+*.ply
+*.obj
+*.3mf
+optimized/
+gundam_models/
+
+# Logs
 *.log
+logs/
 
-# 备份
+# Environment Variables
+.env
+.env.local
+
+# Jupyter Notebooks
+.ipynb_checkpoints/
+*.ipynb
+
+# Test Coverage
+htmlcov/
+.tox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+
+# Backup files
 *.backup
+*.bak
+*.tmp
+
+# OS
+Thumbs.db
+Desktop.ini
+
+# Project Specific
+/Hunyuan3D-2.1/
+/test_red_astray*/
+submit_red_astray.ps1
+test_*.py
+smoke_test.py
+
+# Temporary optimization files
+model_original.stl
+model_light.stl
+model_medium.stl
+model_heavy.stl
+
+# Documentation builds
+docs/_build/
+docs/_static/
+docs/_templates/
+
+# PyCharm
+.idea/
+*.iml
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json

@@ -1,0 +1,50 @@
+MIT License
+
+Copyright (c) 2026 Photo2Print Contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+Third-Party Licenses
+====================
+
+This project uses the following third-party software:
+
+1. Hunyuan3D-2.1
+   License: Tencent Hunyuan Community License Agreement
+   Source: https://github.com/Tencent/Hunyuan3D-2
+
+2. mmgp (Memory Management for the GPU Poor)
+   License: MIT License
+   Source: https://github.com/deepbeepmeep/mmgp
+
+3. trimesh
+   License: MIT License
+   Source: https://github.com/mikedh/trimesh
+
+4. PyTorch
+   License: BSD-style License
+   Source: https://github.com/pytorch/pytorch
+
+5. FastAPI
+   License: MIT License
+   Source: https://github.com/tiangolo/fastapi
+
+See individual packages for their full license texts.

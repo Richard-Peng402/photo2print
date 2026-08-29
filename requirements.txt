@@ -1,44 +1,43 @@
-# Photo2Print 依赖（Python 3.12）
-# 注意：torch/torchvision 必须单独安装 cu128 版本（RTX 50 系 Blackwell 必需）：
-#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
-# 安装其余依赖时加 --no-deps 风险太高，直接装但装完后务必复核 torch 版本未被降级。
+# Core Dependencies
+torch>=2.11.0
+torchvision>=0.20.0
+torchaudio>=2.5.0
 
-# Hunyuan3D 形状生成
-diffusers
-einops
-opencv-python
-transformers
-omegaconf
-tqdm
-accelerate
-safetensors
-huggingface_hub
-pygltflib
-xatlas
-pymeshlab
-scipy
-scikit-image
-scikit-learn
-timm
+# 3D Generation Models
+diffusers>=0.31.0
+transformers>=4.47.1
+accelerate>=1.14.0
+safetensors>=0.4.5
 
-# 抠图
-rembg
-onnxruntime
+# Memory Optimization
+mmgp>=3.7.14
 
-# 网格后处理
-trimesh
-fast-simplification
+# 3D Processing
+trimesh>=4.5.3
+numpy>=1.26.0
+scipy>=1.14.1
+networkx>=3.4.2
 
-# Web 服务
-fastapi
-uvicorn
-python-multipart
-pillow
+# Image Processing
+Pillow>=11.0.0
+opencv-python>=4.10.0
+rembg>=2.0.61
 
-# trimesh 可选依赖（3MF 导出、空间索引、切平封口）
-shapely
-mapbox-earcut
-manifold3d
-rtree
-networkx
-lxml
+# Web Server
+fastapi>=0.115.6
+uvicorn[standard]>=0.32.1
+python-multipart>=0.0.20
+aiofiles>=24.1.0
+
+# Utilities
+pyyaml>=6.0.2
+tqdm>=4.67.1
+rich>=13.9.4
+click>=8.1.8
+
+# Background Processing
+huggingface-hub>=0.27.0
+
+# Optional: for better performance
+# fast-simplification>=0.1.5  # Mesh decimation (requires compilation)
+# pyembree>=0.2.11  # Ray tracing acceleration (requires compilation)
